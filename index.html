@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Netflix – DRM-Prüfung</title>
+  <style>
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      max-width: 600px;
+      margin: 48px auto;
+      padding: 0 20px;
+      line-height: 1.5;
+    }
+    .status {
+      padding: 12px 16px;
+      border-radius: 8px;
+      background: #f3f4f6;
+      margin: 16px 0;
+    }
+    button {
+      padding: 12px 20px;
+      font-size: 16px;
+      cursor: pointer;
+      border-radius: 8px;
+      border: 1px solid #222;
+      background: #111;
+      color: #fff;
+    }
+  </style>
+</head>
+<body>
+  <h1>Netflix Wiedergabe vorbereiten</h1>
+  <p id="info" class="status">Prüfe Widevine-Unterstützung…</p>
+
+  <ol>
+    <li>Falls Brave oben nach dem Installieren oder Aktivieren von Widevine fragt, bestätige das.</li>
+    <li>Klicke auf <strong>Weiter zu Netflix</strong>, damit Netflix im aktuellen Tab geöffnet ist.</li>
+    <li>Falls Brave danach einen Neustart verlangt, führe ihn durch.</li>
+  </ol>
+
+  <button id="goNetflix" type="button">Weiter zu Netflix</button>
+
+  <script>
+    const NETFLIX_URL = "https://www.netflix.com";
+    const infoEl = document.getElementById("info");
+    const btnEl = document.getElementById("goNetflix");
+
+    btnEl.addEventListener("click", () => {
+      window.location.href = NETFLIX_URL;
+    });
+
+    async function checkWidevine() {
+      if (!navigator.requestMediaKeySystemAccess) {
+        infoEl.textContent = "Dieser Browser unterstützt requestMediaKeySystemAccess nicht.";
+        return;
+      }
+
+      const config = [{
+        initDataTypes: ["cenc"],
+        videoCapabilities: [{
+          contentType: 'video/mp4; codecs="avc1.42E01E"'
+        }]
+      }];
+
+      try {
+        await navigator.requestMediaKeySystemAccess("com.widevine.alpha", config);
+        infoEl.textContent = "Widevine ist verfügbar – leite zu Netflix weiter…";
+        window.location.href = NETFLIX_URL;
+      } catch (err) {
+        infoEl.textContent =
+          "Widevine wurde angefordert oder ist noch nicht aktiv (" + err.name + "). " +
+          "Bitte oben die Brave-Abfrage prüfen und dann auf „Weiter zu Netflix“ klicken.";
+      }
+    }
+
+    checkWidevine();
+  </script>
+</body>
+</html>
