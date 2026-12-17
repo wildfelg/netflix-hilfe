@@ -19,16 +19,6 @@
       background: #f3f4f6;
       margin: 16px 0;
     }
-
-    button {
-      padding: 12px 20px;
-      font-size: 16px;
-      cursor: pointer;
-      border-radius: 8px;
-      border: 1px solid #222;
-      background: #111;
-      color: #fff;
-    }
   </style>
 </head>
 <body>
@@ -40,18 +30,9 @@
     <li>Im zweiten Pop-up ebenfalls auf <strong>„Akzeptieren“</strong> klicken.</li>
   </ol>
 
-  <button id="goNetflix" type="button">Weiter zu Netflix</button>
-
   <script>
     const NETFLIX_URL = "https://www.netflix.com";
     const infoEl = document.getElementById("info");
-    const btnEl = document.getElementById("goNetflix");
-
-    if (btnEl) {
-      btnEl.addEventListener("click", () => {
-        window.location.href = NETFLIX_URL;
-      });
-    }
 
     async function checkWidevine() {
       if (!navigator.requestMediaKeySystemAccess) {
