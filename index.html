@@ -8,16 +8,25 @@
     body {
       font-family: system-ui, -apple-system, sans-serif;
       max-width: 600px;
-      margin: 48px auto;
+      margin: 48px 48px 48px 420px; /* 420px Platz links für das Brave-Pop-up */
       padding: 0 20px;
       line-height: 1.5;
     }
+
+    /* Falls der Bildschirm schmaler ist, trotzdem lesbar bleiben */
+    @media (max-width: 900px) {
+      body {
+        margin: 340px auto 48px auto; /* Auf kleinen Bildschirmen stattdessen nach unten schieben */
+      }
+    }
+
     .status {
       padding: 12px 16px;
       border-radius: 8px;
       background: #f3f4f6;
       margin: 16px 0;
     }
+
     button {
       padding: 12px 20px;
       font-size: 16px;
