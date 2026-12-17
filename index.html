@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Netflix – DRM-Prüfung</title>
+  <title>Netflix Wiedergabe vorbereiten</title>
   <style>
     body {
       font-family: system-ui, -apple-system, sans-serif;
@@ -36,9 +36,8 @@
   <p id="info" class="status">Prüfe Widevine-Unterstützung…</p>
 
   <ol>
-    <li>Falls Brave oben nach dem Installieren oder Aktivieren von Widevine fragt, bestätige das.</li>
-    <li>Klicke auf <strong>Weiter zu Netflix</strong>, damit Netflix im aktuellen Tab geöffnet ist.</li>
-    <li>Falls Brave danach einen Neustart verlangt, führe ihn durch.</li>
+    <li>Im Pop-up auf <strong>„Akzeptieren“</strong> klicken.</li>
+    <li>Im zweiten Pop-up ebenfalls auf <strong>„Akzeptieren“</strong> klicken.</li>
   </ol>
 
   <button id="goNetflix" type="button">Weiter zu Netflix</button>
@@ -48,9 +47,11 @@
     const infoEl = document.getElementById("info");
     const btnEl = document.getElementById("goNetflix");
 
-    btnEl.addEventListener("click", () => {
-      window.location.href = NETFLIX_URL;
-    });
+    if (btnEl) {
+      btnEl.addEventListener("click", () => {
+        window.location.href = NETFLIX_URL;
+      });
+    }
 
     async function checkWidevine() {
       if (!navigator.requestMediaKeySystemAccess) {
@@ -70,9 +71,7 @@
         infoEl.textContent = "Widevine ist verfügbar – leite zu Netflix weiter…";
         window.location.href = NETFLIX_URL;
       } catch (err) {
-        infoEl.textContent =
-          "Widevine wurde angefordert oder ist noch nicht aktiv (" + err.name + "). " +
-          "Bitte oben die Brave-Abfrage prüfen und dann auf „Weiter zu Netflix“ klicken.";
+        infoEl.textContent = "Bitte die Anweisungen befolgen.";
       }
     }
 
